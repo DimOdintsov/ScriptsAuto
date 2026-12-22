@@ -42,7 +42,7 @@ else {
 $vicred = Import-CliXML "C:\cred.xml" -ErrorAction Stop
 
 #Подключение ко всем VPX
-Connect-VIServer -Server vpx1.hq.qiwi.com -AllLinked -Credential $vicred
+Connect-VIServer -Server vpx.domain.com -AllLinked -Credential $vicred
 
 # Проверка имени на VmWare
 if (@(Get-VM $vm -ErrorAction SilentlyContinue).Count){
@@ -83,14 +83,14 @@ Get-ADOrganizationalUnit -Filter * -SearchBase $OUpath -SearchScope Subtree -Ser
 }
 
 #Чистим DNS запись
-$ip = (Get-DnsServerResourceRecord -ComputerName $PDC -Name $name -ZoneName hq.qiwi.com -ErrorAction SilentlyContinue).RecordData.IPv4Address.IPAddressToString
+$ip = (Get-DnsServerResourceRecord -ComputerName $PDC -Name $name -ZoneName domain.com -ErrorAction SilentlyContinue).RecordData.IPv4Address.IPAddressToString
 if($ip){
 # Плюсуем комментарий сразу к основной переменной, избавляемся от промежуточных
 #    $dnscomment = @() 
 #    $dhcpcomment = @()
     foreach($address in $ip){
     $comment += "На DNS удалена А-запись: $($address) = $($name)`n"
-    Remove-DnsServerResourceRecord -ComputerName $PDC -Name $name  -ZoneName hq.qiwi.com  -RRType A –Force
+    Remove-DnsServerResourceRecord -ComputerName $PDC -Name $name  -ZoneName domain.com  -RRType A –Force
     #Чистим DHCP 
         if (get-DhcpServerv4Reservation -ComputerName dhcp01 -IPAddress $address -ErrorAction SilentlyContinue) {
             $scopeid = $address -replace "\d+$","0"
