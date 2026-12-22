@@ -14,7 +14,7 @@ if($NodeToDelete -notmatch "^[A-Za-z0-9-]*$") { Write-Host "Имя содерж�
 # Оригинальный скрипт https://itblog.ldlnet.net/index.php/2019/01/17/removing-a-dns-a-record-through-powershell/
 #$NodeToDelete = "NB557078"
 $DNSServer = (Get-ADDomain "domain.com").PDCEmulator
-$ZoneName = "hq.qiwi.com"
+$ZoneName = "domain.com"
 $NodeDNS = Get-DnsServerResourceRecord -ZoneName $ZoneName -ComputerName $DNSServer -Node $NodeToDelete -RRType A -ErrorAction SilentlyContinue
 if(!$NodeDNS){
 	Write-Host "Запись $NodeToDelete не найдена в зоне $ZoneName"
