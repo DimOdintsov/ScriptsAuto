@@ -89,14 +89,14 @@ if ($osInfo.LastBootUpTime -gt 100){ ########################### gt
                     Write-Log "Попытка $attempts из $maxAttempts..."
 
                             if (-not (Get-Module -Name PSWindowsUpdate -ListAvailable)) {
-                            Copy-Item -Path "\\\domain.com\PatchConnectPlusApplications\myFolder\Updates\PSWindowsUpdate" -Recurse -Destination "C:\Program Files\WindowsPowerShell\Modules\" -force
+                            Copy-Item -Path "\\domain.com\PatchConnectPlusApplications\myFolder\Updates\PSWindowsUpdate" -Recurse -Destination "C:\Program Files\WindowsPowerShell\Modules\" -force
                             Write-log "Перенос - ок PSWindowsUpdate"
                             Import-Module -Name PSWindowsUpdate
                             Write-Log "Модуль PSWindowsUpdate импортирован успешно."
                             } else {
                                  Write-Log "Модуль PSWindowsUpdate уже установлен."
                             }
-                            #Copy-Item -Path "\\cm01.hq.qiwi.com\PatchConnectPlusApplications\myFolder\Updates\PSWindowsUpdate" -Recurse -Destination "C:\Program Files\WindowsPowerShell\Modules\" -force
+                            #Copy-Item -Path "\\domain.com\PatchConnectPlusApplications\myFolder\Updates\PSWindowsUpdate" -Recurse -Destination "C:\Program Files\WindowsPowerShell\Modules\" -force
                             #Write-log "Перенос - ок PSWindowsUpdate"
 
                             #Import-Module -Name "C:\Program Files\WindowsPowerShell\Modules\PSWindowsUpdate"
