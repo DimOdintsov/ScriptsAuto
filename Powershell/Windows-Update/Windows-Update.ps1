@@ -65,7 +65,7 @@ if ($osInfo.LastBootUpTime -gt 100){ ########################### gt
         if($freeSpace -lt 12){
             Write-log "На данном хосте слишком мало свободного пространства $($freeSpace) по этому выполнение кода останавливаем."
             #Write-Host "На данном хосте слишком мало свободного пространства $($freeSpace) по этому выполнение кода останавливаем. Нужно сделать алерт на ПЯ. Попробуем почистить"
-            Copy-Item -Path "\\cm01.hq.qiwi.com\PatchConnectPlusApplications\myFolder\Start-WindowsCleanup.ps1" -Recurse -Destination "C:\Windows\Temp\" -force
+            Copy-Item -Path "\\domain.com\PatchConnectPlusApplications\myFolder\Start-WindowsCleanup.ps1" -Recurse -Destination "C:\Windows\Temp\" -force
             #Write-host "В процессе реализации"
 
             [int]$a = 0
@@ -89,7 +89,7 @@ if ($osInfo.LastBootUpTime -gt 100){ ########################### gt
                     Write-Log "Попытка $attempts из $maxAttempts..."
 
                             if (-not (Get-Module -Name PSWindowsUpdate -ListAvailable)) {
-                            Copy-Item -Path "\\cm01.hq.qiwi.com\PatchConnectPlusApplications\myFolder\Updates\PSWindowsUpdate" -Recurse -Destination "C:\Program Files\WindowsPowerShell\Modules\" -force
+                            Copy-Item -Path "\\\domain.com\PatchConnectPlusApplications\myFolder\Updates\PSWindowsUpdate" -Recurse -Destination "C:\Program Files\WindowsPowerShell\Modules\" -force
                             Write-log "Перенос - ок PSWindowsUpdate"
                             Import-Module -Name PSWindowsUpdate
                             Write-Log "Модуль PSWindowsUpdate импортирован успешно."
