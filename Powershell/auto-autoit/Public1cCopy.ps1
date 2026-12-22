@@ -3,8 +3,8 @@
 	[String]$appname
 	)
 trap {
-#	Send-MailMessage -From bot@qiwi.com -To automation_reports@qiwi.com -Subject "[BOT][1C] Ошибка во время публикации базы $appname" -Body "Сервер: $($env:COMPUTERNAME)`nСкрипт: $($PSCommandPath)`n$($_.Exception.Message)`nСтрока: $($_.InvocationInfo.Line)`nЗапущен пользователем:$($Remote_User)`nС адреса:$($Remote_Addr)" -SmtpServer smtp1.osmp.ru -Priority High -Encoding UTF8
-#	Send-MailMessage -From bot@qiwi.com -To d.odintsov@qiwi.com -Subject "[BOT][1C] Ошибка во время публикации базы $appname" -Body "Сервер: $($env:COMPUTERNAME)`nСкрипт: $($PSCommandPath)`n$($_.Exception.Message)`nСтрока: $($_.InvocationInfo.Line)`nЗапущен пользователем:$($Remote_User)`nС адреса:$($Remote_Addr)" -SmtpServer smtp1.osmp.ru -Priority High -Encoding UTF8
+#	Send-MailMessage -From bot@domain.com -To automation_reports@domain.com -Subject "[BOT][1C] Ошибка во время публикации базы $appname" -Body "Сервер: $($env:COMPUTERNAME)`nСкрипт: $($PSCommandPath)`n$($_.Exception.Message)`nСтрока: $($_.InvocationInfo.Line)`nЗапущен пользователем:$($Remote_User)`nС адреса:$($Remote_Addr)" -SmtpServer smtp1.domain.com -Priority High -Encoding UTF8
+#	Send-MailMessage -From bot@domain.com -To d.odintsov@domain.com -Subject "[BOT][1C] Ошибка во время публикации базы $appname" -Body "Сервер: $($env:COMPUTERNAME)`nСкрипт: $($PSCommandPath)`n$($_.Exception.Message)`nСтрока: $($_.InvocationInfo.Line)`nЗапущен пользователем:$($Remote_User)`nС адреса:$($Remote_Addr)" -SmtpServer smtp1.domain.com -Priority High -Encoding UTF8
 Break
 }
 $Date = Get-Date
